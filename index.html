@@ -1,4 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Fracciones de Rafaela</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,6 +182,7 @@ main.wrap{padding-block:8px 64px;display:flex;flex-direction:column;gap:24px}
 .fbdraw{padding-top:6px}
 .actions{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
 .actions.center{justify-content:center}
+.actions .spacer{flex:1}
 
 /* done */
 .done{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:32px 24px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
@@ -184,6 +190,12 @@ main.wrap{padding-block:8px 64px;display:flex;flex-direction:column;gap:24px}
 .done .lead{margin-top:0}
 .done .track{width:100%;max-width:440px}
 
+.leave{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 45%,transparent);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.leavebox{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:var(--r);padding:24px;max-width:420px;width:100%;display:flex;flex-direction:column;gap:14px}
+.leavebox h2{font-size:1.5rem}
+.leavebox p{color:var(--muted)}
+.leavebox .actions{justify-content:stretch}
+.leavebox .actions button{flex:1 1 160px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 
 @media (max-width:620px){
@@ -198,6 +210,8 @@ main.wrap{padding-block:8px 64px;display:flex;flex-direction:column;gap:24px}
 }
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
 </style>
+</head>
+<body>
 
 <header class="top"><div class="wrap">
   <button class="brand" data-act="home"><span class="frac"><span>1</span><span>2</span></span>Fracciones de Rafaela</button>
@@ -580,13 +594,15 @@ function renderIntro(si){
   <div class="startbar"><button class="primary" data-act="start" data-s="${si}">Empezar las 10 preguntas</button></div>`;
   top();
 }
+function sig(q){const c=(q.options||[]).filter(o=>o.correct).map(o=>o.html).join('/');return[q.text,q.draw||'',JSON.stringify(q.listen||''),c,q.answer||'',q.n!=null?q.n+'/'+q.d:''].join('|');}
+function genUnique(plan){const seen=new Set();return plan.map((g,i)=>{let q,k,t=0;do{q=g(i);k=sig(q);t++;}while(seen.has(k)&&t<40);seen.add(k);return q;});}
 function startQuiz(si){
   stopSpeech();const s=SECTIONS[si],plan=typeof s.plan==='function'?s.plan():s.plan;
-  cur={si,qs:plan.map((g,i)=>g(i)),i:0,results:[],streak:0,answered:false};renderQ();
+  cur={si,qs:genUnique(plan),i:0,results:[],streak:0,answered:false};renderQ();
 }
-function trackHTML(){return`<ol class="track" aria-label="Progreso">${cur.qs.map((_,k)=>{const r=cur.results[k];return`<li class="${r===true?'ok':r===false?'no':k===cur.i?'now':''}">${r===true?STAR:''}</li>`;}).join('')}</ol>`;}
+function trackHTML(){return`<ol class="track" aria-label="Progreso">${cur.qs.map((_,k)=>{const r=cur.results[k];return`<li class="${r===true?'ok':r===false?'no':''}${k===cur.i?' now':''}">${r===true?STAR:''}</li>`;}).join('')}</ol>`;}
 function renderQ(){
-  const q=cur.qs[cur.i];cur.answered=false;
+  const q=cur.qs[cur.i];cur.answered=false;const prevAns=cur.results[cur.i]!==undefined;
   let ans='';
   if(q.kind==='choice')ans=`<div class="opts ${q.layout||'chips'}">${q.options.map((o,k)=>`<button class="opt" data-act="opt" data-k="${k}">${o.html}</button>`).join('')}</div>`;
   else if(q.kind==='input')ans=`<div class="fracin"><label class="sr" for="in-n">Numerador</label><input id="in-n" inputmode="numeric" maxlength="2" autocomplete="off"><span class="fline"></span><label class="sr" for="in-d">Denominador</label><input id="in-d" inputmode="numeric" maxlength="2" autocomplete="off"></div>`;
@@ -594,13 +610,14 @@ function renderQ(){
   ${trackHTML()}
   <section class="qcard">
     <p class="qnum">Pregunta ${cur.i+1} de 10</p>
+    ${prevAns?`<p class="sub" style="margin-top:-12px">Ya respondiste esta pregunta. Puedes responderla otra vez o seguir a la siguiente.</p>`:''}
     <div class="qtext"><h2>${q.text}</h2><button class="speak round" data-act="say-q" aria-label="Escuchar la pregunta">${ICON}</button></div>
     ${q.sub?`<p class="sub">${q.sub}</p>`:''}
     ${q.listen?`<button class="bigspeak" data-act="say-listen">${ICON}Escuchar la fracción</button>`:''}
     ${q.draw?`<div class="drawing">${q.draw}</div>`:''}
     ${ans}
     <div id="fb" class="feedback" hidden></div>
-    <div class="actions">${q.kind!=='choice'?'<button class="primary" id="check" data-act="check">Comprobar</button>':''}<button class="primary" id="next" data-act="next" hidden>${cur.i<9?'Siguiente pregunta':'Ver mi medalla'}</button></div>
+    <div class="actions">${cur.i>0?'<button class="secondary" data-act="prev">‹ Anterior</button>':''}<span class="spacer"></span>${q.kind!=='choice'?'<button class="primary" id="check" data-act="check">Comprobar</button>':''}<button class="secondary" id="again" data-act="again" hidden>Repetir</button><button class="primary" id="next" data-act="next"${prevAns?'':' hidden'}>${cur.i<9?'Siguiente pregunta':'Ver mi medalla'}</button></div>
   </section>`;
   top();
   if(q.listen)setTimeout(()=>speak(q.listen,true),400);
@@ -613,8 +630,8 @@ function finish(ok,explain,fbDraw){
   fb.innerHTML=`<p class="fbhead">${ok?STAR:''}<strong>${phrase}</strong></p><p>${explain||q.explain}</p>${fbDraw?`<div class="fbdraw">${fbDraw}</div>`:''}`;
   fb.hidden=false;
   const chk=document.getElementById('check');if(chk)chk.hidden=true;
-  const nx=document.getElementById('next');nx.hidden=false;
-  const li=document.querySelectorAll('.track li')[cur.i];li.className=ok?'ok':'no';li.innerHTML=ok?STAR:'';
+  const nx=document.getElementById('next');nx.hidden=false;const ag=document.getElementById('again');if(ag)ag.hidden=false;
+  const li=document.querySelectorAll('.track li')[cur.i];li.className=(ok?'ok':'no')+' now';li.innerHTML=ok?STAR:'';
   fb.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
   setTimeout(()=>nx.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),reduce?0:250);
   nx.focus({preventScroll:true});
@@ -644,7 +661,7 @@ function check(){
   }
 }
 function next(){if(cur.i<9){cur.i++;renderQ();}else renderDone();}
-function renderDone(){
+function renderDone(){cur.i=10;
   const s=SECTIONS[cur.si],score=cur.results.filter(Boolean).length,m=medalFor(score);saveBest(s.id,score);
   const T={oro:`¡Medalla de oro, ${NAME}!`,plata:`¡Medalla de plata, ${NAME}!`,bronce:`¡Medalla de bronce, ${NAME}!`};
   const M={oro:`Respondiste bien ${score} de 10. ¡Este tema lo sabes muy bien!`,
@@ -658,13 +675,28 @@ function renderDone(){
   speak(`${T[m]} ${M[m]}`);
 }
 
+/* ---------- leave warning ---------- */
+function inQuiz(){return !!(cur&&cur.qs&&cur.i<10&&cur.results.some(r=>r!==undefined));}
+function askLeave(){
+  closeLeave();const n=cur.results.filter(r=>r!==undefined).length;
+  const d=document.createElement('div');d.className='leave';d.id='leave';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','leave-t');
+  d.innerHTML=`<div class="leavebox"><h2 id="leave-t">¿Salir del cuestionario?</h2><p>Llevas ${n} de 10 preguntas respondidas. Si vuelves a los temas, se pierde lo que llevas y no ganas la medalla.</p><div class="actions"><button class="secondary" data-act="leave-yes">Salir a los temas</button><button class="primary" data-act="leave-no" id="leave-stay">Seguir respondiendo</button></div></div>`;
+  document.body.appendChild(d);document.getElementById('leave-stay').focus();
+  speak('¿Salir del cuestionario? Si sales, se pierde lo que llevas.');
+}
+function closeLeave(){const d=document.getElementById('leave');if(d)d.remove();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLeave();});
+document.addEventListener('click',e=>{if(e.target.id==='leave')closeLeave();});
+
 /* ---------- events ---------- */
 function togglePart(p){p.classList.toggle('on');p.setAttribute('aria-pressed',String(p.classList.contains('on')));}
 document.addEventListener('click',e=>{
   const p=e.target.closest('.paint [data-i]');if(p&&cur&&!cur.answered){togglePart(p);return;}
   const b=e.target.closest('[data-act]');if(!b)return;
   switch(b.dataset.act){
-    case'home':stopSpeech();renderHome();break;
+    case'home':if(inQuiz()){askLeave();break;}stopSpeech();renderHome();break;
+    case'leave-yes':closeLeave();stopSpeech();renderHome();break;
+    case'leave-no':closeLeave();break;
     case'open':renderIntro(+b.dataset.s);break;
     case'start':startQuiz(+b.dataset.s);break;
     case'retry':startQuiz(cur.si);break;
@@ -675,6 +707,8 @@ document.addEventListener('click',e=>{
     case'opt':choose(b);break;
     case'check':check();break;
     case'next':next();break;
+    case'prev':if(cur.i>0){cur.i--;renderQ();}break;
+    case'again':stopSpeech();renderQ();break;
     case'voice':voiceOn=!voiceOn;try{localStorage.setItem(KEY+'-voz',voiceOn?'1':'0');}catch(e){}paintVoice();if(!voiceOn)stopSpeech();break;
   }
 });
@@ -686,5 +720,5 @@ document.addEventListener('keydown',e=>{
 renderHome();
 })();
 </script>
-
-</body></html>
+</body>
+</html>

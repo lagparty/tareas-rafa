@@ -1,0 +1,690 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Fracciones de Rafaela</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: cuaderno cuadriculado. One column of tarjetas on grid paper; the drawings lead every screen. */
+:root{
+  --bg:#F4F7FC; --grid:#DFE6F3; --card:#FFFFFF; --ink:#1E2847; --muted:#56628A; --line:#2A3558;
+  --accent:#2D55D8; --accent-ink:#FFFFFF; --accent-soft:#E3EAFC;
+  --fill:#FF8743; --fill-soft:#FFE3D1;
+  --good:#16834F; --good-soft:#DCF3E6; --miss:#B93A45; --miss-soft:#FBE4E6;
+  --gold:#E3AA16; --silver:#9AA7BC; --bronze:#C47A3C;
+  --f-display:"Grandstander","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141C33; --grid:#1D2844; --card:#1C2642; --ink:#EEF2FC; --muted:#A6B1CF; --line:#DCE3F5;
+    --accent:#88A8FF; --accent-ink:#0F1730; --accent-soft:#25335C;
+    --fill:#FF9655; --fill-soft:#4A3022;
+    --good:#4BCB8F; --good-soft:#173A2C; --miss:#FF8C95; --miss-soft:#46232A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141C33; --grid:#1D2844; --card:#1C2642; --ink:#EEF2FC; --muted:#A6B1CF; --line:#DCE3F5;
+  --accent:#88A8FF; --accent-ink:#0F1730; --accent-soft:#25335C;
+  --fill:#FF9655; --fill-soft:#4A3022;
+  --good:#4BCB8F; --good-soft:#173A2C; --miss:#FF8C95; --miss-soft:#46232A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg); color:var(--ink);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  font-family:var(--f-body); font-size:17px; line-height:1.55;
+}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2{font-family:var(--f-display);font-weight:800;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,2.8rem)}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header */
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;font-family:var(--f-display);font-weight:800;font-size:1.15rem;padding:4px 0}
+.brand .frac{font-size:.8rem;color:var(--fill)}
+.voice{display:flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.9rem;font-weight:500}
+.voice[aria-pressed="false"]{opacity:.65}
+.voice svg{width:18px;height:18px}
+main.wrap{padding-block:8px 64px;display:flex;flex-direction:column;gap:24px}
+
+/* fractions */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums;margin:0 .12em}
+.frac>span{padding:0 .2em}
+.frac>span:first-child{border-bottom:.1em solid currentColor;padding-bottom:.06em}
+.frac>span:last-child{padding-top:.06em}
+.frac.big{font-size:3rem;font-family:var(--f-body)}
+.frac.huge{font-size:4.4rem}
+
+/* drawings */
+.figs{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;width:100%}
+.fig{display:block;height:auto;max-width:100%}
+.fig.pie{width:min(160px,42vw)}
+.figs.multi .fig.pie{width:min(128px,28vw)}
+.figs.small .fig.pie{width:min(104px,28vw)}
+.figs.bars{flex-direction:column;gap:10px}
+.fig.bar{width:min(100%,440px)}
+.fig.group{width:100%}
+.part{fill:var(--card);stroke:var(--line);stroke-width:2.5;stroke-linejoin:round;transition:fill .15s}
+.part.on{fill:var(--fill)}
+.paint .part{cursor:pointer}
+.paint .part:not(.on):hover{fill:var(--fill-soft)}
+.paint .part:focus{outline:none}
+.paint .part:focus-visible{stroke:var(--accent);stroke-width:5}
+
+/* generic buttons */
+.primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:14px 26px;font-weight:600;font-size:1.05rem;cursor:pointer;box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 55%,var(--ink))}
+.primary:active{transform:translateY(2px);box-shadow:none}
+.secondary{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:12px 22px;font-weight:600;cursor:pointer}
+.link{background:none;border:0;color:var(--accent);font-weight:600;cursor:pointer;padding:6px 0}
+.speak{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent);border:0;border-radius:999px;padding:7px 14px;font-weight:600;font-size:.92rem;cursor:pointer}
+.speak svg{width:18px;height:18px;flex:none}
+.speak.round{padding:10px;flex:none}
+.speak.round svg{width:22px;height:22px}
+
+/* home */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:26px}
+.hero>*{min-width:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:600;color:var(--muted)}
+.lead{color:var(--muted);margin-top:10px;max-width:60ch}
+.herotext h1{margin-top:6px}
+.medcount{margin-top:14px;font-weight:500}
+.heroart{display:flex;flex-direction:column;align-items:center;gap:12px}
+.heroread{display:flex;align-items:center;gap:14px}
+.listhead{font-size:1.4rem}
+.topics{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.topic{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px 18px;cursor:pointer}
+.topic:hover{border-color:var(--accent)}
+.tnum{width:44px;height:44px;border-radius:50%;background:var(--fill-soft);color:var(--ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:1.3rem}
+.tbody{display:flex;flex-direction:column;min-width:0}
+.ttitle{font-family:var(--f-display);font-weight:800;font-size:1.2rem}
+.tdesc{color:var(--muted);font-size:.93rem}
+.tmedal{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px}
+.tmedal .medal{width:38px}
+.tscore{font-size:.8rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.nomedal{font-size:.78rem;color:var(--muted);border:2px dashed var(--grid);border-radius:12px;padding:6px 8px;text-align:center;line-height:1.2}
+
+/* intro */
+.sechead{display:flex;flex-direction:column;gap:6px}
+.blocks{display:flex;flex-direction:column;gap:16px}
+.block{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:22px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:20px}
+.block.note{grid-template-columns:1fr;background:var(--accent-soft);border-color:transparent}
+.bfig{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.btext{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.btext p{font-size:1.08rem;max-width:60ch}
+.cmp{display:flex;flex-direction:column;gap:12px;width:100%}
+.cmp figure{margin:0;display:flex;flex-direction:column;gap:4px;align-items:center}
+.cmp figcaption{font-size:.85rem;font-weight:600}
+.cmp .yes{color:var(--good)} .cmp .nope{color:var(--miss)}
+.anat{display:grid;grid-template-columns:auto auto;gap:4px 14px;align-items:center}
+.anat .frac{grid-row:1/3;font-size:4rem}
+.anat span.lab{font-size:.9rem;font-weight:600;color:var(--muted)}
+.anat .lab b{color:var(--ink)}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px;width:100%}
+.chip{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 10px;cursor:pointer;font-weight:500}
+.chip .dn{font-weight:700;font-size:1.15rem;min-width:1.6em;text-align:center;color:var(--fill);font-variant-numeric:tabular-nums}
+.startbar{display:flex;justify-content:center;padding-top:6px}
+
+/* quiz */
+.quizbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.qcount{font-weight:600;color:var(--muted);font-size:.92rem}
+.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.track li{aspect-ratio:1;max-width:100%;border-radius:50%;border:2px solid var(--grid);background:var(--card);display:grid;place-items:center}
+.track li.now{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.track li.ok{background:var(--gold);border-color:var(--gold)}
+.track li.ok svg{width:62%;height:62%;fill:var(--card)}
+.track li.no{background:var(--grid);border-color:var(--grid)}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:20px}
+.qnum{font-size:.85rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.qtext{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.qtext h2{font-family:var(--f-body);font-weight:600;font-size:1.35rem;line-height:1.4;min-width:0}
+.qtext h2 .frac{font-size:1.1em}
+.sub{color:var(--muted);margin-top:-8px}
+.drawing{display:flex;justify-content:center;padding:8px 0}
+.drawing>.frac{font-size:4.2rem}
+.bigspeak{align-self:center;display:flex;align-items:center;gap:10px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:16px 26px;font-weight:600;font-size:1.1rem;cursor:pointer}
+.bigspeak svg{width:26px;height:26px}
+.opts{display:flex;gap:12px}
+.opts.chips{flex-wrap:wrap;justify-content:center}
+.opts.chips .opt{min-width:88px;min-height:88px;font-size:1.6rem}
+.opts.chips .opt .frac{font-size:1.05em}
+.opts.stack{flex-direction:column}
+.opts.stack .opt{text-align:left;justify-content:flex-start;font-size:1.1rem}
+.opts.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.opt{display:flex;align-items:center;justify-content:center;background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:14px 18px;cursor:pointer;font-weight:600;transition:transform .1s, background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.wrong{background:var(--miss-soft);border-color:var(--miss)}
+.opt.dim{opacity:.55}
+.fracin{display:flex;flex-direction:column;align-items:center;gap:8px}
+.fracin input{width:96px;height:72px;text-align:center;font:700 2.2rem var(--f-body);border:2.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+.fline{width:120px;height:5px;border-radius:3px;background:var(--ink)}
+.feedback{border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.feedback.good{background:var(--good-soft)}
+.feedback.miss{background:var(--miss-soft)}
+.feedback.hint{background:var(--accent-soft)}
+.fbhead{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-family:var(--f-display)}
+.fbhead svg{width:30px;height:30px;fill:var(--gold);flex:none}
+.fbdraw{padding-top:6px}
+.actions{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.actions.center{justify-content:center}
+
+/* done */
+.done{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:32px 24px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.done .medal{width:150px}
+.done .lead{margin-top:0}
+.done .track{width:100%;max-width:440px}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+@media (max-width:620px){
+  .hero{grid-template-columns:1fr;padding:20px}
+  .block{grid-template-columns:1fr;gap:14px;padding:16px}
+  .qcard{padding:18px}
+  .qtext h2{font-size:1.2rem}
+  .topic{gap:12px;padding:14px}
+  .tnum{width:38px;height:38px;font-size:1.1rem}
+  .opts.chips .opt{min-width:76px;min-height:76px}
+  .track{gap:4px}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+
+<header class="top"><div class="wrap">
+  <button class="brand" data-act="home"><span class="frac"><span>1</span><span>2</span></span>Fracciones de Rafaela</button>
+  <button class="voice" id="voiceBtn" data-act="voice" aria-pressed="true"></button>
+</div></header>
+<main class="wrap" id="app"></main>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+const NAME='Rafaela';
+const KEY='fracciones-rafaela-v1';
+const NUM=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro'];
+const DEN={2:['medio','medios'],3:['tercio','tercios'],4:['cuarto','cuartos'],5:['quinto','quintos'],6:['sexto','sextos'],7:['séptimo','séptimos'],8:['octavo','octavos'],9:['noveno','novenos'],10:['décimo','décimos'],11:['onceavo','onceavos'],12:['doceavo','doceavos']};
+const numWord=n=>n===1?'un':n===21?'veintiún':NUM[n];
+const fw=(n,d)=>numWord(n)+' '+DEN[d][n===1?0:1];
+const fh=(n,d,c='')=>`<span class="frac ${c}"><span>${n}</span><span>${d}</span></span>`;
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+
+/* ---------- random helpers ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const denFor=i=>i<3?ri(2,4):i<6?ri(3,8):ri(5,12);
+const part=d=>ri(1,d-1);
+function unequalWidths(d){let w;do{w=Array.from({length:d},()=>pick([1,1.9,3.2]));}while(Math.max(...w)===Math.min(...w));return w;}
+
+/* ---------- drawings ---------- */
+const partAttrs=(paint,idx)=>paint?` data-i="${idx}" tabindex="0" role="button" aria-pressed="false" aria-label="Parte ${idx+1}"`:'';
+const isOn=(on,i,base)=>typeof on==='number'?i<on:on.has(base+i);
+function pieSVG(d,on,o){
+  const c=75,r=69,base=o.base||0,ws=o.widths||Array(d).fill(1),tot=ws.reduce((a,b)=>a+b,0);
+  let s='',acc=0;
+  const p=a=>`${(c+r*Math.cos(a)).toFixed(2)} ${(c+r*Math.sin(a)).toFixed(2)}`;
+  for(let i=0;i<d;i++){
+    const cls='part'+(isOn(on,i,base)?' on':''),at=partAttrs(o.paint,base+i);
+    if(d===1){s+=`<circle class="${cls}" cx="${c}" cy="${c}" r="${r}"${at}/>`;break;}
+    const a0=-Math.PI/2+2*Math.PI*acc/tot; acc+=ws[i]; const a1=-Math.PI/2+2*Math.PI*acc/tot;
+    s+=`<path class="${cls}" d="M${c} ${c}L${p(a0)}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${p(a1)}Z"${at}/>`;
+  }
+  return `<svg class="fig pie" viewBox="0 0 150 150">${s}</svg>`;
+}
+function barSVG(d,on,o){
+  const W=300,H=64,p=3,base=o.base||0,ws=o.widths||Array(d).fill(1),tot=ws.reduce((a,b)=>a+b,0);
+  let s='',x=p;
+  for(let i=0;i<d;i++){const w=(W-2*p)*ws[i]/tot;s+=`<rect class="part${isOn(on,i,base)?' on':''}" x="${x.toFixed(2)}" y="${p}" width="${w.toFixed(2)}" height="${H-2*p}"${partAttrs(o.paint,base+i)}/>`;x+=w;}
+  return `<svg class="fig bar" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+}
+function groupSVG(d,on,o){
+  const cols=d<=6?d:Math.ceil(d/2),rows=Math.ceil(d/cols),g=46,W=cols*g,H=rows*g,base=o.base||0;
+  let s='';
+  for(let i=0;i<d;i++){const cx=g/2+(i%cols)*g,cy=g/2+Math.floor(i/cols)*g;s+=`<circle class="part${isOn(on,i,base)?' on':''}" cx="${cx}" cy="${cy}" r="18"${partAttrs(o.paint,base+i)}/>`;}
+  return `<svg class="fig group" viewBox="0 0 ${W} ${H}" style="max-width:${Math.round(W*1.5)}px">${s}</svg>`;
+}
+function fig(shape,d,n,o={}){
+  const wholes=o.wholes||Math.max(1,Math.ceil(n/d));
+  let s='';
+  for(let w=0;w<wholes;w++){
+    const base=w*d,on=o.paint?o.set:Math.max(0,Math.min(d,n-base)),oo=Object.assign({},o,{base});
+    s+=shape==='pie'?pieSVG(d,on,oo):shape==='bar'?barSVG(d,on,oo):groupSVG(d,on,oo);
+  }
+  return `<div class="figs ${shape}s${wholes>1?' multi':''}${o.small?' small':''}${o.paint?' paint':''}">${s}</div>`;
+}
+
+/* ---------- option builders ---------- */
+function fracOpts(c,ds){
+  const seen=new Set(),out=[];
+  const add=(f,ok)=>{const[n,d]=f;if(n<1||d<2||d>12||n>24)return;const k=n+'/'+d;if(seen.has(k))return;seen.add(k);out.push({html:fh(n,d),correct:ok});};
+  add(c,true);for(const f of ds){if(out.length>=4)break;add(f,false);}
+  return shuffle(out);
+}
+function numOpts(c,ds){
+  const seen=new Set([c]),out=[{html:String(c),correct:true}];
+  for(const x of ds){if(out.length>=4)break;if(x<1||x>24||seen.has(x))continue;seen.add(x);out.push({html:String(x),correct:false});}
+  return shuffle(out);
+}
+function wordsOpts(n,d){
+  const c=fw(n,d),seen=new Set([c]),out=[{html:c,correct:true}],cand=[];
+  if(n>=2&&n<=12&&n!==d)cand.push(fw(d,n));
+  [d+1,d-1,d+2,d-2].filter(x=>x>=2&&x<=12).forEach(x=>cand.push(fw(n,x)));
+  for(const s of cand){if(out.length>=3)break;if(seen.has(s))continue;seen.add(s);out.push({html:s,correct:false});}
+  return shuffle(out);
+}
+const textOpts=(right,wrongs)=>shuffle([{html:right,correct:true},...wrongs.map(w=>({html:w,correct:false}))]);
+
+/* ---------- fraction types ---------- */
+const classify=(n,d)=>n%d===0?'aparente':n<d?'propia':'impropia';
+function makeType(t,dmax){
+  let n,d;
+  if(t==='propia'){d=ri(2,dmax);n=part(d);}
+  else if(t==='impropia'){do{d=ri(2,Math.min(dmax,8));n=ri(d+1,Math.min(3*d-1,24));}while(n%d===0);}
+  else{d=ri(2,Math.min(dmax,8));n=d*ri(1,3);}
+  return[n,d];
+}
+function typeWhy(n,d){
+  const t=classify(n,d);
+  if(t==='propia')return`${fh(n,d)} es <b>propia</b>: el numerador (${n}) es menor que el denominador (${d}). Es menos que un entero.`;
+  if(t==='impropia')return`${fh(n,d)} es <b>impropia</b>: el numerador (${n}) es mayor que el denominador (${d}). Es más que un entero.`;
+  const m=n/d;
+  return m===1?`${fh(n,d)} es <b>aparente</b>: el numerador y el denominador son iguales, así que es igual a 1 entero.`
+             :`${fh(n,d)} es <b>aparente</b>: es igual a ${m} enteros, porque ${d} × ${m} = ${n}.`;
+}
+const TYPE_LABEL={propia:'Propia',impropia:'Impropia',aparente:'Aparente (entera)'};
+const TYPE_SAY={propia:'propia',impropia:'impropia',aparente:'aparente'};
+
+/* ---------- question generators ---------- */
+const Q={
+  // 1. concepto
+  howMany(i){const d=denFor(i),k=part(d),s=pick(['pie','bar']);
+    return{kind:'choice',text:'¿En cuántas partes iguales está dividido este entero?',say:'¿En cuántas partes iguales está dividido este entero?',
+      draw:fig(s,d,k),options:numOpts(d,[d+1,d-1,k,d+2]),answerSay:NUM[d],
+      explain:`Cuenta todas las partes, las pintadas y las sin pintar: son <b>${d}</b> partes iguales.`};},
+  shaded(i){const d=denFor(i),k=part(d),s=pick(['pie','bar']);
+    return{kind:'choice',text:'¿Qué fracción del entero está pintada?',say:'¿Qué fracción del entero está pintada?',
+      draw:fig(s,d,k),options:fracOpts([k,d],[[d-k,d],[d,k],[k,d+1],[k+1,d],[d-k,k]]),answerSay:fw(k,d),
+      explain:`El entero tiene <b>${d}</b> partes iguales y hay <b>${k}</b> pintadas: ${fh(k,d)}, se lee «${fw(k,d)}».`};},
+  equal(){const d=ri(3,5),eq=Math.random()<.5;
+    return{kind:'choice',layout:'stack',text:'¿Este entero está dividido en partes iguales?',say:'¿Este entero está dividido en partes iguales?',
+      sub:'Recuerda: para hablar de fracciones, las partes tienen que ser iguales.',
+      draw:fig(pick(['bar','pie']),d,0,{widths:eq?null:unequalWidths(d),wholes:1}),
+      options:[{html:'Sí, todas las partes son iguales',correct:eq},{html:'No, las partes son distintas',correct:!eq}],
+      answerSay:eq?'sí, son iguales':'no, son distintas',
+      explain:eq?`Sí. Las ${d} partes son del mismo tamaño, así que cada una es ${fh(1,d)} del entero.`
+                :'No. Hay partes grandes y partes chicas, así que no son fracciones del entero. En una fracción, todas las partes deben ser iguales.'};},
+  group(i){const d=i<5?ri(4,8):ri(6,12),k=part(d);
+    return{kind:'choice',text:'¿Qué fracción de las pelotas está pintada?',say:'¿Qué fracción de las pelotas está pintada?',
+      draw:fig('group',d,k),options:fracOpts([k,d],[[d-k,d],[d,k],[k,d-k],[k+1,d]]),answerSay:fw(k,d),
+      explain:`Hay <b>${d}</b> pelotas en total (denominador) y <b>${k}</b> pintadas (numerador): ${fh(k,d)}.`};},
+  notShaded(){let d,k;do{d=ri(5,12);k=part(d);}while(d-k===k);const s=pick(['pie','bar']);
+    return{kind:'choice',text:'¿Qué fracción del entero <b>no</b> está pintada?',say:'¿Qué fracción del entero no está pintada?',
+      draw:fig(s,d,k),options:fracOpts([d-k,d],[[k,d],[d-k,k],[d,d-k],[d-k,d+1]]),answerSay:fw(d-k,d),
+      explain:`Hay ${d} partes y ${k} están pintadas. Sin pintar quedan ${d} − ${k} = <b>${d-k}</b>: ${fh(d-k,d)}.`};},
+
+  // 2. numerador y denominador
+  whichNum(){const d=ri(3,9),k=part(d);
+    return{kind:'choice',text:'En esta fracción, ¿cuál es el <b>numerador</b>?',say:'En esta fracción, ¿cuál es el numerador?',
+      draw:fh(k,d),options:numOpts(k,[d]),answerSay:NUM[k],explain:`El numerador es el número de <b>arriba</b>: ${k}.`};},
+  whichDen(){const d=ri(3,9),k=part(d);
+    return{kind:'choice',text:'En esta fracción, ¿cuál es el <b>denominador</b>?',say:'En esta fracción, ¿cuál es el denominador?',
+      draw:fh(k,d),options:numOpts(d,[k]),answerSay:NUM[d],explain:`El denominador es el número de <b>abajo</b>: ${d}.`};},
+  wherDen(){const d=ri(5,12),k=part(d);
+    return{kind:'choice',layout:'stack',text:'¿Dónde se escribe el <b>denominador</b>?',say:'¿Dónde se escribe el denominador?',
+      draw:fh(k,d),options:textOpts('Abajo de la línea',['Arriba de la línea']),answerSay:'abajo de la línea',
+      explain:`El denominador va <b>abajo</b> de la línea y el numerador va <b>arriba</b>. En ${fh(k,d)}, el denominador es ${d}.`};},
+  meansDen(){return{kind:'choice',layout:'stack',text:'¿Qué nos dice el <b>denominador</b>?',say:'¿Qué nos dice el denominador?',
+      options:textOpts('En cuántas partes iguales se divide el entero',['Cuántas partes pintamos o tomamos','Cuántos enteros hay']),
+      answerSay:'en cuántas partes iguales se divide el entero',
+      explain:'El denominador dice en cuántas partes iguales se dividió el entero. Pista: <b>D</b>enominador y <b>D</b>ivide empiezan con D.'};},
+  drawDen(i){const d=denFor(i),k=part(d),s=pick(['pie','bar','group']);
+    return{kind:'choice',text:'Mira el dibujo. ¿Cuál es el <b>denominador</b> de la fracción pintada?',say:'Mira el dibujo. ¿Cuál es el denominador de la fracción pintada?',
+      draw:fig(s,d,k),options:numOpts(d,[k,d-k,d+1]),answerSay:NUM[d],
+      explain:`El denominador cuenta <b>todas</b> las partes del entero: ${d}. La fracción pintada es ${fh(k,d)}.`};},
+  drawNum(i){const d=denFor(i),k=part(d),s=pick(['pie','bar','group']);
+    return{kind:'choice',text:'Mira el dibujo. ¿Cuál es el <b>numerador</b> de la fracción pintada?',say:'Mira el dibujo. ¿Cuál es el numerador de la fracción pintada?',
+      draw:fig(s,d,k),options:numOpts(k,[d,d-k,k+1]),answerSay:NUM[k],
+      explain:`El numerador cuenta las partes <b>pintadas</b>: ${k}. La fracción pintada es ${fh(k,d)}.`};},
+  meansNum(){return{kind:'choice',layout:'stack',text:'¿Qué nos dice el <b>numerador</b>?',say:'¿Qué nos dice el numerador?',
+      options:textOpts('Cuántas partes pintamos o tomamos',['En cuántas partes iguales se divide el entero','Cuántas partes quedan sin pintar']),
+      answerSay:'cuántas partes pintamos o tomamos',
+      explain:'El numerador dice cuántas partes tomamos, pintamos o comemos.'};},
+  build(){let a,b;do{a=ri(2,9);b=ri(2,12);}while(a===b);
+    return{kind:'choice',text:`Una fracción tiene numerador <b>${a}</b> y denominador <b>${b}</b>. ¿Cuál es?`,say:`Una fracción tiene numerador ${a} y denominador ${b}. ¿Cuál es?`,
+      options:fracOpts([a,b],[[b,a],[a+1,b],[a,b+1],[a,a+b]]),answerSay:fw(a,b),
+      explain:`El numerador ${a} va arriba y el denominador ${b} va abajo: ${fh(a,b)}.`};},
+  cake(){const d=ri(6,12),k=ri(2,d-2);
+    return{kind:'choice',text:`Una torta se cortó en ${d} trozos iguales y ${NAME} se comió ${k}. En la fracción que se comió, ¿cuál es el <b>denominador</b>?`,
+      say:`Una torta se cortó en ${d} trozos iguales y ${NAME} se comió ${k}. En la fracción que se comió, ¿cuál es el denominador?`,
+      options:numOpts(d,[k,d-k,d+k]),answerSay:NUM[d],
+      explain:`La torta se dividió en <b>${d}</b> trozos iguales, ese es el denominador. ${NAME} se comió ${fh(k,d)} de la torta.`,fbDraw:fig('pie',d,k,{small:true})};},
+  choco(){const d=ri(6,12),k=ri(2,d-1);
+    return{kind:'choice',text:`Un chocolate tiene ${d} cuadritos iguales. ${NAME} le regaló ${k} a su amiga. ¿Qué fracción del chocolate regaló?`,
+      say:`Un chocolate tiene ${d} cuadritos iguales. ${NAME} le regaló ${k} a su amiga. ¿Qué fracción del chocolate regaló?`,
+      options:fracOpts([k,d],[[d,k],[d-k,d],[k,d-k],[k,d+1]]),answerSay:fw(k,d),
+      explain:`El chocolate tiene ${d} partes (denominador) y regaló ${k} (numerador): ${fh(k,d)}.`,fbDraw:fig('bar',d,k)};},
+
+  // 3. tipos
+  classifyDraw(t){return()=>{const[n,d]=makeType(t,6),s=pick(['pie','bar']);
+    return{kind:'choice',layout:'stack',text:`¿Qué tipo de fracción es ${fh(n,d)}?`,say:`¿Qué tipo de fracción es ${fw(n,d)}?`,
+      draw:fig(s,d,n),options:['propia','impropia','aparente'].map(x=>({html:TYPE_LABEL[x],correct:x===t})),
+      answerSay:TYPE_SAY[t],explain:typeWhy(n,d)};};},
+  classify(dmax){return()=>{const t=pick(['propia','impropia','aparente']),[n,d]=makeType(t,dmax);
+    return{kind:'choice',layout:'stack',text:'¿Qué tipo de fracción es esta?',say:`¿Qué tipo de fracción es ${fw(n,d)}?`,
+      draw:fh(n,d),options:['propia','impropia','aparente'].map(x=>({html:TYPE_LABEL[x],correct:x===t})),
+      answerSay:TYPE_SAY[t],explain:typeWhy(n,d)};};},
+  compare(){const c=pick(['<','=','>']);let n,d;
+    if(c==='<'){d=ri(3,8);n=part(d);}else if(c==='='){d=ri(2,9);n=d;}else{d=ri(2,6);n=ri(d+1,2*d+1);}
+    const L={'<':'Menor que un entero','=':'Igual a un entero','>':'Mayor que un entero'};
+    const W={'<':'El numerador es menor que el denominador, así que no alcanza a completar un entero.','=':'El numerador y el denominador son iguales, así que es justo un entero.','>':'El numerador es mayor que el denominador, así que es más que un entero.'};
+    return{kind:'choice',layout:'stack',text:`${fh(n,d)}, ¿es menor, igual o mayor que un entero?`,say:`${fw(n,d)}, ¿es menor, igual o mayor que un entero?`,
+      draw:fig(pick(['pie','bar']),d,n),options:['<','=','>'].map(x=>({html:L[x],correct:x===c})),
+      answerSay:L[c].toLowerCase(),explain:W[c]};},
+  whichIs(t,dmax){return()=>{const others=['propia','impropia','aparente'].filter(x=>x!==t);
+    const fr=[makeType(t,dmax),...others.map(o=>makeType(o,dmax))];
+    const ask=t==='aparente'?'aparente (igual a un número entero)':t;
+    return{kind:'choice',text:`¿Cuál de estas fracciones es <b>${ask}</b>?`,say:`¿Cuál de estas fracciones es ${ask}?`,
+      options:shuffle(fr.map((f,j)=>({html:fh(f[0],f[1]),correct:j===0}))),answerSay:fw(fr[0][0],fr[0][1]),explain:typeWhy(fr[0][0],fr[0][1])};};},
+  wholeOf(){const d=ri(2,6),m=ri(2,4),n=d*m;
+    return{kind:'choice',text:`${fh(n,d)} es una fracción aparente. ¿A qué número entero es igual?`,say:`${fw(n,d)} es una fracción aparente. ¿A qué número entero es igual?`,
+      options:numOpts(m,[n,d,m+1,n-d]),answerSay:NUM[m],
+      explain:`Cada entero tiene ${d} partes. ${n} partes alcanzan para <b>${m}</b> enteros, porque ${d} × ${m} = ${n}.`,fbDraw:fig('pie',d,n,{small:true})};},
+
+  // 4. graficar
+  chooseDraw(unequal){return i=>{const d=Math.max(3,denFor(i)),k=part(d),s=pick(['pie','bar']);
+    const o={small:true},cands=[];
+    if(unequal)cands.push(fig(s,d,k,Object.assign({widths:unequalWidths(d)},o)));
+    if(d-k!==k)cands.push(fig(s,d,d-k,o));
+    if(d+1<=12)cands.push(fig(s,d+1,k,o));
+    if(k+1<d&&k+1!==d-k)cands.push(fig(s,d,k+1,o));
+    const opts=[{html:fig(s,d,k,o),correct:true},...cands.slice(0,2).map(h=>({html:h,correct:false}))];
+    return{kind:'choice',layout:'pics',text:`¿Qué dibujo muestra ${fh(k,d)}?`,say:`¿Qué dibujo muestra ${fw(k,d)}?`,
+      options:shuffle(opts),answerSay:'',
+      explain:`Para ${fh(k,d)} el entero se divide en <b>${d}</b> partes iguales y se pintan <b>${k}</b>.${unequal?' Ojo: si las partes no son iguales, no sirve.':''}`};};},
+  paint(shape,dmin,dmax,improper){return()=>{const d=ri(dmin,dmax),n=improper?ri(d+1,2*d-1):part(d),wholes=Math.max(1,Math.ceil(n/d));
+    const where=shape==='group'?'de las pelotas':wholes>1?(shape==='pie'?'usando estas pizzas':'usando estas barras'):(shape==='pie'?'de la pizza':'de la barra');
+    return{kind:'paint',shape,n,d,wholes,text:`Pinta ${fh(n,d)} ${where}.`,say:`Pinta ${fw(n,d)} ${where}.`,
+      sub:'Toca las partes para pintarlas. Si te equivocas, tócala otra vez para borrarla.',
+      draw:fig(shape,d,n,{paint:true,set:new Set(),wholes}),answerSay:fw(n,d),
+      explain:wholes>1?`Cada entero tiene ${d} partes iguales (denominador) y en total se pintan ${n} partes (numerador). Primero se llena un entero completo y se sigue con el otro.`
+                      :`El denominador ${d} dice que el entero tiene ${d} partes iguales, y el numerador ${n} dice que se pintan ${n}.`};};},
+
+  // 5. leer y escribir
+  read(dmin,dmax){return()=>{const d=ri(dmin,dmax),n=part(d);
+    return{kind:'choice',layout:'stack',text:'¿Cómo se lee esta fracción?',say:'¿Cómo se lee esta fracción?',
+      draw:fh(n,d),options:wordsOpts(n,d),answerSay:fw(n,d),
+      explain:`Se lee <b>${fw(n,d)}</b>. Primero el numerador (${numWord(n)}) y después el nombre del denominador ${d} (${DEN[d][n===1?0:1]}).`};};},
+  wordsToFrac(dmin,dmax){return()=>{const d=ri(dmin,dmax),n=part(d);
+    return{kind:'choice',text:`¿Qué fracción es «${fw(n,d)}»?`,say:`¿Qué fracción es ${fw(n,d)}?`,
+      options:fracOpts([n,d],[[d,n],[n,d+1],[n,d-1],[n+1,d]]),answerSay:fw(n,d),
+      explain:`«${fw(n,d)}»: ${n} va arriba y «${DEN[d][1]}» es el ${d}, que va abajo. Se escribe ${fh(n,d)}.`};};},
+  listen(dmin,dmax){return()=>{const d=ri(dmin,dmax),n=part(d);
+    return{kind:'choice',text:'Escucha y elige la fracción.',say:`Escucha y elige la fracción. ${fw(n,d)}.`,listen:fw(n,d),
+      options:fracOpts([n,d],[[d,n],[n,d+1],[n,d-1],[n+1,d]]),answerSay:fw(n,d),
+      explain:`Era «${fw(n,d)}»: ${fh(n,d)}.`};};},
+  drawToWords(i){const d=denFor(i),n=part(d),s=pick(['pie','bar','group']);
+    return{kind:'choice',layout:'stack',text:'¿Cómo se lee la fracción pintada?',say:'¿Cómo se lee la fracción pintada?',
+      draw:fig(s,d,n),options:wordsOpts(n,d),answerSay:fw(n,d),
+      explain:`Hay ${d} partes y ${n} pintadas: ${fh(n,d)}, se lee <b>${fw(n,d)}</b>.`};},
+  write(improper){return()=>{let n,d;if(improper){d=ri(2,8);n=ri(d+1,Math.min(2*d+3,20));}else{d=ri(4,12);n=part(d);}
+    return{kind:'input',n,d,text:`Escribe con números: «${fw(n,d)}»`,say:`Escribe con números: ${fw(n,d)}`,
+      sub:'Arriba va el numerador y abajo el denominador.',answerSay:fw(n,d),
+      explain:`«${fw(n,d)}» se escribe ${fh(n,d)}: el ${n} arriba y el ${d} abajo.`};};}
+};
+
+/* ---------- sections ---------- */
+const SECTIONS=[
+ {id:'concepto',title:'¿Qué es una fracción?',desc:'Partes iguales de un entero o de un grupo.',
+  intro:()=>[
+   {draw:fig('pie',4,1),html:`Una <b>fracción</b> es una parte de un entero. Si cortas una pizza en 4 partes iguales y te comes una, te comiste ${fh(1,4)} de la pizza: <b>un cuarto</b>.`,
+    say:'Una fracción es una parte de un entero. Si cortas una pizza en 4 partes iguales y te comes una, te comiste un cuarto de la pizza.'},
+   {draw:fig('bar',4,3),html:`El entero puede ser una pizza, una barra de chocolate o cualquier cosa que dividamos en <b>partes iguales</b>. Esta barra tiene 4 partes iguales y hay 3 pintadas: ${fh(3,4)}, <b>tres cuartos</b>.`,
+    say:'El entero puede ser una pizza, una barra de chocolate o cualquier cosa que dividamos en partes iguales. Esta barra tiene 4 partes iguales y hay 3 pintadas: tres cuartos.'},
+   {draw:`<div class="cmp"><figure>${fig('bar',3,0,{widths:[1,2.2,1.3],wholes:1})}<figcaption class="nope">Partes distintas: no sirve</figcaption></figure><figure>${fig('bar',3,0,{wholes:1})}<figcaption class="yes">Partes iguales: tercios</figcaption></figure></div>`,
+    html:'Las partes tienen que ser <b>del mismo tamaño</b>. Si una parte es más grande que otra, no podemos hablar de fracciones.',
+    say:'Las partes tienen que ser del mismo tamaño. Si una parte es más grande que otra, no podemos hablar de fracciones.'},
+   {draw:fig('group',5,2),html:`También podemos tomar una parte de un <b>grupo</b>. Hay 5 pelotas y 2 están pintadas: ${fh(2,5)} de las pelotas, <b>dos quintos</b>.`,
+    say:'También podemos tomar una parte de un grupo. Hay 5 pelotas y 2 están pintadas: dos quintos de las pelotas.'}],
+  plan:[Q.howMany,Q.shaded,Q.equal,Q.shaded,Q.group,Q.equal,Q.shaded,Q.group,Q.notShaded,Q.notShaded]},
+
+ {id:'partes',title:'Numerador y denominador',desc:'Qué número va arriba, cuál va abajo y qué significa cada uno.',
+  intro:()=>[
+   {draw:`<div class="anat">${fh(2,5)}<span class="lab"><b>Numerador</b> (arriba)</span><span class="lab"><b>Denominador</b> (abajo)</span></div>`,
+    html:'Toda fracción tiene dos números separados por una línea. El de <b>arriba</b> es el <b>numerador</b>. El de <b>abajo</b> es el <b>denominador</b>.',
+    say:'Toda fracción tiene dos números separados por una línea. El de arriba es el numerador. El de abajo es el denominador.'},
+   {draw:`${fig('bar',5,2)}${fh(2,5,'big')}`,
+    html:'El <b>denominador</b> dice en cuántas partes iguales se dividió el entero: aquí son 5. El <b>numerador</b> dice cuántas partes tomamos o pintamos: aquí son 2.',
+    say:'El denominador dice en cuántas partes iguales se dividió el entero: aquí son 5. El numerador dice cuántas partes tomamos o pintamos: aquí son 2.'},
+   {html:'Una pista para no confundirte: <b>D</b>enominador y <b>D</b>ivide empiezan con D. El denominador dice en cuántas partes se divide el entero.',
+    say:'Una pista para no confundirte: denominador y divide empiezan con D. El denominador dice en cuántas partes se divide el entero.'}],
+  plan:[Q.whichNum,Q.whichDen,Q.wherDen,Q.meansDen,Q.drawDen,Q.drawNum,Q.meansNum,Q.build,Q.cake,Q.choco]},
+
+ {id:'tipos',title:'Tipos de fracciones',desc:'Propias, impropias y aparentes (enteras).',
+  intro:()=>[
+   {draw:`${fig('pie',4,3)}${fh(3,4,'big')}`,html:`<b>Fracción propia</b>: el numerador es <b>menor</b> que el denominador. Es menos que un entero. Ejemplo: ${fh(3,4)}.`,
+    say:'Fracción propia: el numerador es menor que el denominador. Es menos que un entero. Por ejemplo, tres cuartos.'},
+   {draw:`${fig('pie',4,5)}${fh(5,4,'big')}`,html:`<b>Fracción impropia</b>: el numerador es <b>mayor</b> que el denominador. Es más que un entero, por eso necesitamos más de una pizza. Ejemplo: ${fh(5,4)}.`,
+    say:'Fracción impropia: el numerador es mayor que el denominador. Es más que un entero, por eso necesitamos más de una pizza. Por ejemplo, cinco cuartos.'},
+   {draw:`${fig('pie',4,8)}${fh(8,4,'big')}`,html:`<b>Fracción aparente o entera</b>: es igual a un número entero. Pasa cuando el numerador es igual al denominador, o es el doble, el triple… Ejemplos: ${fh(4,4)} es 1 entero y ${fh(8,4)} son 2 enteros.`,
+    say:'Fracción aparente o entera: es igual a un número entero. Pasa cuando el numerador es igual al denominador, o es el doble, el triple. Por ejemplo, cuatro cuartos es un entero, y ocho cuartos son dos enteros.'},
+   {html:'Para saber qué tipo es, compara el numerador con el denominador. Si la fracción es igual a un número entero, en este juego la llamamos <b>aparente</b>.',
+    say:'Para saber qué tipo es, compara el numerador con el denominador. Si la fracción es igual a un número entero, en este juego la llamamos aparente.'}],
+  plan:(()=>{const first=shuffle(['propia','impropia','aparente']).map(t=>Q.classifyDraw(t));
+    return[...first,Q.compare,Q.whichIs('propia',8),Q.classify(8),Q.whichIs('impropia',8),Q.whichIs('aparente',8),Q.wholeOf,Q.classify(12)];})},
+
+ {id:'graficar',title:'Graficar fracciones',desc:'Pinta pizzas, barras y pelotas.',
+  intro:()=>[
+   {draw:`${fig('bar',5,0,{wholes:1})}${fh(3,5,'big')}`,html:`<b>Paso 1:</b> mira el denominador y divide el entero en esa cantidad de partes iguales. Para ${fh(3,5)}, la barra se divide en 5.`,
+    say:'Paso 1: mira el denominador y divide el entero en esa cantidad de partes iguales. Para tres quintos, la barra se divide en 5.'},
+   {draw:`${fig('bar',5,3)}${fh(3,5,'big')}`,html:'<b>Paso 2:</b> mira el numerador y pinta esa cantidad de partes. Aquí pintamos 3.',
+    say:'Paso 2: mira el numerador y pinta esa cantidad de partes. Aquí pintamos 3.'},
+   {draw:`${fig('pie',4,7)}${fh(7,4,'big')}`,html:`Si la fracción es <b>impropia</b>, usa más de un entero. Para ${fh(7,4)} dibujamos dos pizzas de 4 partes y pintamos 7.`,
+    say:'Si la fracción es impropia, usa más de un entero. Para siete cuartos dibujamos dos pizzas de 4 partes y pintamos 7.'},
+   {html:'En las preguntas para pintar, toca una parte para pintarla. Si te equivocas, tócala otra vez para borrarla. Cuando estés lista, aprieta <b>Comprobar</b>.',
+    say:'En las preguntas para pintar, toca una parte para pintarla. Si te equivocas, tócala otra vez para borrarla. Cuando estés lista, aprieta comprobar.'}],
+  plan:[Q.chooseDraw(false),Q.paint('bar',3,5),Q.paint('pie',3,6),Q.chooseDraw(false),Q.paint('group',5,8),Q.paint('pie',6,8),Q.chooseDraw(true),Q.paint('bar',8,12),Q.paint('bar',3,5,true),Q.paint('pie',3,6,true)]},
+
+ {id:'leer',title:'Leer y escribir fracciones',desc:'Medios, tercios, cuartos… hasta doceavos.',
+  intro:()=>[
+   {draw:fh(2,5,'huge'),html:`Para leer una fracción, primero dices el <b>numerador</b> como un número normal. Después dices el nombre del <b>denominador</b>. ${fh(2,5)} se lee <b>dos quintos</b>.`,
+    say:'Para leer una fracción, primero dices el numerador como un número normal. Después dices el nombre del denominador. Dos quintos.'},
+   {draw:`<div class="names">${Object.keys(DEN).map(d=>`<button class="chip" data-act="say-t" data-t="${DEN[d][1]}"><span class="dn">${d}</span>${DEN[d][1]}</button>`).join('')}</div>`,
+    html:'Estos son los nombres de los denominadores. Desde el 11 se agrega «avos»: <b>onceavos</b>, <b>doceavos</b>. Toca uno para escucharlo.',
+    say:'Estos son los nombres de los denominadores. Desde el 11 se agrega avos: onceavos, doceavos. Toca uno para escucharlo.'},
+   {draw:`<div class="heroread">${fh(1,3,'big')}${fh(1,2,'big')}</div>`,html:`Si el numerador es 1, se dice «un» y el nombre va en singular: ${fh(1,3)} es <b>un tercio</b> y ${fh(1,2)} es <b>un medio</b>.`,
+    say:'Si el numerador es 1, se dice un, y el nombre va en singular: un tercio, un medio.'},
+   {draw:fh(3,8,'huge'),html:'Para <b>escribir</b> una fracción, el número que dices primero va arriba y el nombre te dice qué número va abajo. «Tres octavos» se escribe con el 3 arriba y el 8 abajo.',
+    say:'Para escribir una fracción, el número que dices primero va arriba, y el nombre te dice qué número va abajo. Tres octavos se escribe con el 3 arriba y el 8 abajo.'}],
+  plan:[Q.read(2,4),Q.wordsToFrac(2,5),Q.listen(2,6),Q.read(5,8),Q.drawToWords,Q.wordsToFrac(6,10),Q.listen(5,10),Q.write(false),Q.read(11,12),Q.write(true)]}
+];
+
+/* ---------- storage ---------- */
+function best(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return{};}}
+function saveBest(id,s){try{const b=best();if(!(b[id]>=s)){b[id]=s;localStorage.setItem(KEY,JSON.stringify(b));}}catch(e){}}
+let voiceOn=true;try{voiceOn=localStorage.getItem(KEY+'-voz')!=='0';}catch(e){}
+
+/* ---------- speech ---------- */
+function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));
+  return vs.find(v=>/es[-_]CL/i.test(v.lang))||vs.find(v=>/es[-_](419|MX|US|AR|CO|PE)/i.test(v.lang))||vs[0]||null;}
+function speak(text,force){
+  if(!text||!('speechSynthesis' in window))return;if(!voiceOn&&!force)return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang;}else u.lang='es-CL';u.rate=.92;speechSynthesis.speak(u);}catch(e){}
+}
+function stopSpeech(){try{speechSynthesis.cancel();}catch(e){}}
+try{speechSynthesis.getVoices();}catch(e){}
+const voiceBtn=document.getElementById('voiceBtn');
+function paintVoice(){voiceBtn.setAttribute('aria-pressed',String(voiceOn));voiceBtn.innerHTML=`${ICON}<span>Voz: ${voiceOn?'sí':'no'}</span>`;}
+paintVoice();
+
+/* ---------- confetti ---------- */
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let bits=[],raf=0;
+function burst(x,y,count){
+  if(reduce)return;
+  const dpr=window.devicePixelRatio||1;if(cv.width!==innerWidth*dpr){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;}
+  cx.setTransform(dpr,0,0,dpr,0,0);
+  const cs=getComputedStyle(document.documentElement),cols=['--fill','--accent','--good','--gold'].map(t=>cs.getPropertyValue(t).trim());
+  for(let i=0;i<count;i++)bits.push({x,y,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,life:70+Math.random()*40,s:5+Math.random()*6,c:pick(cols),r:Math.random()*6,vr:(Math.random()-.5)*.3});
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  bits=bits.filter(b=>b.life>0);
+  for(const b of bits){b.vy+=.28;b.x+=b.vx;b.y+=b.vy;b.vx*=.99;b.r+=b.vr;b.life--;
+    cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);cx.globalAlpha=Math.min(1,b.life/30);cx.fillStyle=b.c;cx.fillRect(-b.s/2,-b.s/3,b.s,b.s*.66);cx.restore();}
+  raf=bits.length?requestAnimationFrame(tick):0;
+}
+
+/* ---------- medals ---------- */
+const medalFor=s=>s>=9?'oro':s>=6?'plata':'bronce';
+function medalSVG(kind){
+  const col={oro:'--gold',plata:'--silver',bronce:'--bronze'}[kind];
+  const pts=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?9:21;pts.push((60+r*Math.cos(a)).toFixed(1)+','+(96+r*Math.sin(a)).toFixed(1));}
+  return`<svg class="medal" viewBox="0 0 120 150" aria-label="Medalla de ${kind}" role="img"><path d="M34 0h22l16 52H50z" style="fill:var(--accent)"/><path d="M86 0H64L48 52h22z" style="fill:var(--fill)"/><circle cx="60" cy="96" r="44" style="fill:var(${col})"/><circle cx="60" cy="96" r="34" style="fill:none;stroke:var(--card);stroke-width:3;opacity:.55"/><polygon points="${pts.join(' ')}" style="fill:var(--card)"/></svg>`;
+}
+
+/* ---------- screens ---------- */
+const app=document.getElementById('app');
+let cur=null,introBlocks=[];
+const GOOD=[`¡Muy bien, ${NAME}!`,`¡Excelente, ${NAME}!`,`¡Eso es, ${NAME}!`,`¡Bravo, ${NAME}!`,`¡Genial, ${NAME}!`,`¡Lo lograste, ${NAME}!`,`¡Así se hace, ${NAME}!`];
+const MISS=[`Casi, ${NAME}. Mira cómo es:`,`¡Buen intento, ${NAME}! Fíjate en esto:`,`Uy, casi, ${NAME}. Mira:`];
+const top=()=>window.scrollTo({top:0,behavior:'auto'});
+
+function renderHome(){
+  cur=null;const b=best(),won=SECTIONS.filter(s=>b[s.id]!=null).length;
+  app.innerHTML=`<section class="hero">
+    <div class="herotext"><p class="eyebrow">Para la prueba de fracciones</p><h1>¡Hola, ${NAME}!</h1>
+      <p class="lead">Elige un tema. Primero lees una explicación corta y después respondes 10 preguntas. Las primeras son fáciles y después se ponen más desafiantes.</p>
+      <p class="medcount">Medallas ganadas: <b>${won} de 5</b></p></div>
+    <div class="heroart">${fig('pie',4,3)}<div class="heroread">${fh(3,4,'big')}<button class="speak" data-act="say-t" data-t="tres cuartos">${ICON}tres cuartos</button></div></div>
+  </section>
+  <h2 class="listhead">Temas de la prueba</h2>
+  <ol class="topics">${SECTIONS.map((s,k)=>`<li><button class="topic" data-act="open" data-s="${k}"><span class="tnum">${k+1}</span><span class="tbody"><span class="ttitle">${s.title}</span><span class="tdesc">${s.desc}</span></span><span class="tmedal">${b[s.id]!=null?medalSVG(medalFor(b[s.id]))+`<span class="tscore">${b[s.id]} de 10</span>`:'<span class="nomedal">Sin medalla aún</span>'}</span></button></li>`).join('')}</ol>`;
+  top();
+}
+function renderIntro(si){
+  stopSpeech();const s=SECTIONS[si];introBlocks=s.intro();
+  app.innerHTML=`<nav><button class="link" data-act="home">‹ Volver a los temas</button></nav>
+  <header class="sechead"><p class="eyebrow">Tema ${si+1} de 5 · Aprende</p><h1>${s.title}</h1></header>
+  <div class="blocks">${introBlocks.map((b,k)=>`<article class="block${b.draw?'':' note'}">${b.draw?`<div class="bfig">${b.draw}</div>`:''}<div class="btext"><p>${b.html}</p><button class="speak" data-act="say-b" data-b="${k}">${ICON}Escuchar</button></div></article>`).join('')}</div>
+  <div class="startbar"><button class="primary" data-act="start" data-s="${si}">Empezar las 10 preguntas</button></div>`;
+  top();
+}
+function startQuiz(si){
+  stopSpeech();const s=SECTIONS[si],plan=typeof s.plan==='function'?s.plan():s.plan;
+  cur={si,qs:plan.map((g,i)=>g(i)),i:0,results:[],streak:0,answered:false};renderQ();
+}
+function trackHTML(){return`<ol class="track" aria-label="Progreso">${cur.qs.map((_,k)=>{const r=cur.results[k];return`<li class="${r===true?'ok':r===false?'no':k===cur.i?'now':''}">${r===true?STAR:''}</li>`;}).join('')}</ol>`;}
+function renderQ(){
+  const q=cur.qs[cur.i];cur.answered=false;
+  let ans='';
+  if(q.kind==='choice')ans=`<div class="opts ${q.layout||'chips'}">${q.options.map((o,k)=>`<button class="opt" data-act="opt" data-k="${k}">${o.html}</button>`).join('')}</div>`;
+  else if(q.kind==='input')ans=`<div class="fracin"><label class="sr" for="in-n">Numerador</label><input id="in-n" inputmode="numeric" maxlength="2" autocomplete="off"><span class="fline"></span><label class="sr" for="in-d">Denominador</label><input id="in-d" inputmode="numeric" maxlength="2" autocomplete="off"></div>`;
+  app.innerHTML=`<div class="quizbar"><button class="link" data-act="home">‹ Temas</button><span class="qcount">${SECTIONS[cur.si].title}</span></div>
+  ${trackHTML()}
+  <section class="qcard">
+    <p class="qnum">Pregunta ${cur.i+1} de 10</p>
+    <div class="qtext"><h2>${q.text}</h2><button class="speak round" data-act="say-q" aria-label="Escuchar la pregunta">${ICON}</button></div>
+    ${q.sub?`<p class="sub">${q.sub}</p>`:''}
+    ${q.listen?`<button class="bigspeak" data-act="say-listen">${ICON}Escuchar la fracción</button>`:''}
+    ${q.draw?`<div class="drawing">${q.draw}</div>`:''}
+    ${ans}
+    <div id="fb" class="feedback" hidden></div>
+    <div class="actions">${q.kind!=='choice'?'<button class="primary" id="check" data-act="check">Comprobar</button>':''}<button class="primary" id="next" data-act="next" hidden>${cur.i<9?'Siguiente pregunta':'Ver mi medalla'}</button></div>
+  </section>`;
+  top();
+  if(q.listen)setTimeout(()=>speak(q.listen,true),400);
+}
+function hint(msg){const fb=document.getElementById('fb');fb.className='feedback hint';fb.innerHTML=`<p>${msg}</p>`;fb.hidden=false;}
+function finish(ok,explain,fbDraw){
+  const q=cur.qs[cur.i];cur.answered=true;cur.results[cur.i]=ok;cur.streak=ok?cur.streak+1:0;
+  const phrase=ok?(cur.streak>=3&&cur.streak%3===0?`¡${cur.streak} seguidas, ${NAME}! Vas volando.`:pick(GOOD)):pick(MISS);
+  const fb=document.getElementById('fb');fb.className='feedback '+(ok?'good':'miss');
+  fb.innerHTML=`<p class="fbhead">${ok?STAR:''}<strong>${phrase}</strong></p><p>${explain||q.explain}</p>${fbDraw?`<div class="fbdraw">${fbDraw}</div>`:''}`;
+  fb.hidden=false;
+  const chk=document.getElementById('check');if(chk)chk.hidden=true;
+  const nx=document.getElementById('next');nx.hidden=false;
+  const li=document.querySelectorAll('.track li')[cur.i];li.className=ok?'ok':'no';li.innerHTML=ok?STAR:'';
+  fb.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+  setTimeout(()=>nx.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),reduce?0:250);
+  nx.focus({preventScroll:true});
+  if(ok){const r=fb.getBoundingClientRect();burst(r.left+48,Math.max(40,r.top+24),46);}
+  speak(ok?`${phrase} ${q.answerSay||''}`:`${phrase} ${q.answerSay?'La respuesta es '+q.answerSay+'.':''}`);
+}
+function choose(btn){
+  if(cur.answered)return;const q=cur.qs[cur.i],o=q.options[+btn.dataset.k];
+  const all=app.querySelectorAll('.opt');
+  all.forEach((b,k)=>{b.disabled=true;if(q.options[k].correct)b.classList.add('right');else if(b!==btn)b.classList.add('dim');});
+  if(!o.correct)btn.classList.add('wrong');
+  finish(o.correct,null,q.fbDraw);
+}
+function check(){
+  if(cur.answered)return;const q=cur.qs[cur.i];
+  if(q.kind==='paint'){
+    const box=app.querySelector('.figs.paint'),c=box.querySelectorAll('.part.on').length;
+    if(!c){hint('Toca las partes del dibujo para pintarlas y después aprieta Comprobar.');return;}
+    box.classList.remove('paint');box.querySelectorAll('[data-i]').forEach(p=>p.removeAttribute('tabindex'));
+    const ok=c===q.n;
+    finish(ok,ok?q.explain:`Tenías que pintar <b>${q.n}</b> partes y pintaste <b>${c}</b>. ${q.explain} Así queda:`,ok?'':fig(q.shape,q.d,q.n,{wholes:q.wholes,small:true}));
+  }else if(q.kind==='input'){
+    const n=parseInt(document.getElementById('in-n').value,10),d=parseInt(document.getElementById('in-d').value,10);
+    if(isNaN(n)||isNaN(d)){hint('Escribe los dos números: el numerador arriba y el denominador abajo.');return;}
+    document.querySelectorAll('.fracin input').forEach(x=>x.disabled=true);
+    finish(n===q.n&&d===q.d);
+  }
+}
+function next(){if(cur.i<9){cur.i++;renderQ();}else renderDone();}
+function renderDone(){
+  const s=SECTIONS[cur.si],score=cur.results.filter(Boolean).length,m=medalFor(score);saveBest(s.id,score);
+  const T={oro:`¡Medalla de oro, ${NAME}!`,plata:`¡Medalla de plata, ${NAME}!`,bronce:`¡Medalla de bronce, ${NAME}!`};
+  const M={oro:`Respondiste bien ${score} de 10. ¡Este tema lo sabes muy bien!`,
+           plata:`Respondiste bien ${score} de 10. ¡Muy buen trabajo! Si lo repites, puedes ganar el oro.`,
+           bronce:`Respondiste bien ${score} de 10. Practicando se aprende: repite el tema con preguntas nuevas y verás cómo mejoras.`};
+  app.innerHTML=`<section class="done">${medalSVG(m)}<p class="eyebrow">Tema ${cur.si+1}: ${s.title}</p><h1>${T[m]}</h1><p class="lead">${M[m]}</p>${trackHTML()}
+    <div class="actions center"><button class="primary" data-act="retry">Repetir con preguntas nuevas</button>${cur.si<4?`<button class="secondary" data-act="open" data-s="${cur.si+1}">Siguiente tema</button>`:''}</div>
+    <button class="link" data-act="home">Volver a los temas</button></section>`;
+  top();
+  const w=innerWidth;[.25,.5,.75].forEach((f,k)=>setTimeout(()=>burst(w*f,innerHeight*.3,60),k*220));
+  speak(`${T[m]} ${M[m]}`);
+}
+
+/* ---------- events ---------- */
+function togglePart(p){p.classList.toggle('on');p.setAttribute('aria-pressed',String(p.classList.contains('on')));}
+document.addEventListener('click',e=>{
+  const p=e.target.closest('.paint [data-i]');if(p&&cur&&!cur.answered){togglePart(p);return;}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  switch(b.dataset.act){
+    case'home':stopSpeech();renderHome();break;
+    case'open':renderIntro(+b.dataset.s);break;
+    case'start':startQuiz(+b.dataset.s);break;
+    case'retry':startQuiz(cur.si);break;
+    case'say-q':speak(cur.qs[cur.i].say,true);break;
+    case'say-listen':speak(cur.qs[cur.i].listen,true);break;
+    case'say-b':speak(introBlocks[+b.dataset.b].say,true);break;
+    case'say-t':speak(b.dataset.t,true);break;
+    case'opt':choose(b);break;
+    case'check':check();break;
+    case'next':next();break;
+    case'voice':voiceOn=!voiceOn;try{localStorage.setItem(KEY+'-voz',voiceOn?'1':'0');}catch(e){}paintVoice();if(!voiceOn)stopSpeech();break;
+  }
+});
+document.addEventListener('keydown',e=>{
+  const p=e.target.closest&&e.target.closest('.paint [data-i]');
+  if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(cur&&!cur.answered)togglePart(p);return;}
+  if(e.target.matches&&e.target.matches('.fracin input')&&e.key==='Enter'){e.preventDefault();if(e.target.id==='in-n')document.getElementById('in-d').focus();else check();}
+});
+renderHome();
+})();
+</script>
+
+</body></html>
